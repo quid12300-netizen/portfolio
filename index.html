@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — SEO Content & Project Estimation Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #143628;
+      --primary-light: #1f543e;
+      --accent: #2d8a64;
+      --accent-soft: #e6f4ee;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #15221c;
+      --text-muted: #52665c;
+      --border: #d8e3dd;
+      --shadow-sm: 0 4px 12px rgba(20, 54, 40, 0.05);
+      --shadow-md: 0 12px 32px rgba(20, 54, 40, 0.08);
+      --shadow-lg: 0 20px 48px rgba(20, 54, 40, 0.14);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sticky Glass Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4d3a 55%, var(--accent) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 64px 40px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      background: #f0f7f4;
+    }
+
+    .btn-glass {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-2px);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    /* 7-Step Workflow */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Case Studies */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .case-type {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .case-est {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .case-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .case-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .case-list {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .case-list li {
+      font-size: 0.9rem;
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .case-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Interactive Presentation Deck */
+    .deck-wrapper {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 28px;
+    }
+
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .deck-top h2 {
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .slide-counter {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .slide-viewport {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      color: #7ee2b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .slide h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .slide p {
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+      max-width: 780px;
+    }
+
+    .deck-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+    }
+
+    .deck-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .deck-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background: #7ee2b8;
+      transform: scale(1.2);
+    }
+
+    /* Estimation Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tbody tr:hover {
+      background: #f6faf8;
+    }
+
+    .total-row {
+      background: var(--accent-soft) !important;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .total-row td {
+      border-bottom: none;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e4ede8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+      max-width: 140px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .callout {
+      margin-top: 20px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 40px 24px; }
+      .section, .deck-wrapper { padding: 24px 20px; }
+    }
+  
+/* ===== v3 color design ===== */
+:root{color-scheme:light;--primary:#24185c;--primary-light:#3a2a8a;--accent:#5b3df5;--accent-soft:#eeeaff;--bg:#f6f4ff;--surface:#fff;--text:#1d1838;--text-muted:#5b567a;--border:#e2ddf7;--head:#24185c;
+--c1:#5b3df5;--c2:#d6336c;--c3:#c2410c;--c4:#0f766e;--shadow-lg:0 24px 50px rgba(60,35,160,.22)}
+body{background:radial-gradient(circle at 0 0,rgba(91,61,245,.14),transparent 40%),radial-gradient(circle at 100% 30%,rgba(255,107,74,.13),transparent 40%),var(--bg)}
+.navbar{background:color-mix(in srgb,var(--surface) 85%,transparent)}
+.brand,.section-header h2,.step-card h3,.case-card h3,.case-est,.kpi-value,footer a,.nav-links a:hover{color:var(--head)}
+.brand-dot{width:14px;height:14px;background:conic-gradient(#5b3df5,#d6336c,#ffc53d,#0fb5a6,#5b3df5)}
+.nav-cta{background:linear-gradient(100deg,#5b3df5,#c22a78)}
+.hero{background:linear-gradient(120deg,#24185c 0%,#5b3df5 52%,#c22a78 100%);padding:80px 48px}
+.hero::after{width:460px;height:460px;right:-120px;top:-140px;background:conic-gradient(#ffc53d,#ff6b4a,#0fb5a6,#ffc53d);opacity:.55;filter:blur(50px)}
+.hero>*{position:relative;z-index:1}
+.hero-pill{background:#ffc53d;color:#24185c;border:0}
+.btn-white{background:#ffc53d;color:#24185c}.btn-white:hover{background:#ffd56b}
+.kpi-card{border:0;color:#fff;background:var(--c1)}
+.kpi-card:nth-child(2){background:var(--c2)}.kpi-card:nth-child(3){background:var(--c3)}.kpi-card:nth-child(4){background:var(--c4)}
+.kpi-card .kpi-value,.kpi-card .kpi-label{color:#fff}
+.section-tag{display:none}
+.section-header h2::after{content:"";display:block;width:72px;height:6px;margin-top:10px;border-radius:9px;background:linear-gradient(90deg,#5b3df5,#d6336c,#ffc53d)}
+.step-card,.case-card{background:var(--surface);border-top:5px solid var(--c1)}
+.step-card:nth-child(4n+2),.case-card:nth-child(2){border-top-color:var(--c2)}
+.step-card:nth-child(4n+3){border-top-color:var(--c3)}.step-card:nth-child(4n){border-top-color:var(--c4)}
+.step-num{background:var(--c1);color:#fff;border-radius:50%;width:38px;height:38px}
+.step-card:nth-child(4n+2) .step-num{background:var(--c2)}.step-card:nth-child(4n+3) .step-num{background:var(--c3)}.step-card:nth-child(4n) .step-num{background:var(--c4)}
+th{background:#24185c}tbody tr:hover{background:var(--accent-soft)}
+.bar-track{background:var(--border)}.bar-fill{background:linear-gradient(90deg,#5b3df5,#d6336c)}
+.total-row,.callout{color:var(--head)}
+/* presentation */
+.deck-wrapper{--s:#4527c9;background:var(--s);transition:background .5s;scroll-margin-top:70px}
+.slide-viewport{min-height:320px;padding:48px;position:relative;overflow:hidden;background:rgba(255,255,255,.1)}
+.slide-viewport::after{content:attr(data-n);position:absolute;right:20px;bottom:-40px;font:800 12rem/1 "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.13);pointer-events:none}
+.slide{position:relative;z-index:1}
+.slide h3{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.2}
+.slide p{font-size:1.12rem;color:#fff}
+.slide-kicker{color:#ffe08a;text-transform:none;letter-spacing:0;font-size:.95rem}
+.deck-btn{color:#24185c}.dot.active{background:#ffc53d}
+.progress{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-bottom:16px}
+.progress i{display:block;height:100%;width:25%;background:#ffc53d;border-radius:9px;transition:width .4s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.deck-wrapper:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:5vh 7vw;overflow:auto}
+.deck-wrapper:fullscreen .slide-viewport{flex:1}
+.deck-wrapper:fullscreen .slide p{font-size:1.5rem}
+@media(max-width:680px){.hero{padding:44px 22px}.slide-viewport{padding:24px}.deck-controls{flex-wrap:wrap}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#100d22;--surface:#1b1736;--text:#eeebff;--text-muted:#b4afd4;--border:#332d5c;--accent-soft:#2a2355;--head:#d9d2ff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand"><span class="brand-dot"></span> SEO &amp; Project Estimation</a>
+      <div class="nav-links">
+        <a href="#workflow">Methodology</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#presentation">Presentation</a>
+        <a href="#estimation">Estimation</a>
+        <a href="https://github.com/quid12300-netizen" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-pill">● Available for Client Proposals &amp; Content Projects</div>
+      <h1>Turning Client Briefs Into Verifiable, Ready-to-Ship Deliverables.</h1>
+      <p>Structured project estimation, corporate A4 PDF reporting, and SEO-optimized content strategy—built on a strict <strong>no-fabrication policy</strong> where every claim and figure is transparently grounded.</p>
+      <div class="btn-group">
+        <a href="#presentation" class="btn btn-white">View Live Presentation</a>
+        <a href="https://github.com/quid12300-netizen" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Explore GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">7-Step</div>
+        <div class="kpi-label">Standardized Project Workflow</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0%</div>
+        <div class="kpi-label">Fabricated Specs or Claims</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">BDT 600</div>
+        <div class="kpi-label">Illustrative Hourly Rate Logic</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">A4 PDF</div>
+        <div class="kpi-label">Executive Corporate Deliverables</div>
+      </div>
+    </div>
+
+    <!-- 7-Step Methodology -->
+    <section id="workflow" class="section">
+      <div class="section-header">
+        <span class="section-tag">Process</span>
+        <h2>My 7-Step Project Methodology</h2>
+        <p>Every engagement follows a repeatable framework designed for clarity, accurate scoping, and effortless client approval.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Brief Analysis</h3>
+          <p>Identify client goals, expected deliverables, constraints, and missing inputs without inventing details.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Work Breakdown</h3>
+          <p>Split scope into practical stages: Research, Outline, Drafting, Editing, QC, and Final Delivery.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Time Estimation</h3>
+          <p>Assign realistic hours to each stage with clear reasoning and verified mathematical totals.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Transparent Pricing</h3>
+          <p>Calculate costs using an illustrative rate (e.g., BDT 600/hr) and specify exactly what is included.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <h3>Assumptions &amp; Rules</h3>
+          <p>Document client responsibilities, revision policies, limitations, and out-of-scope conditions.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">06</div>
+          <h3>Presentation Script</h3>
+          <p>Provide a concise, natural English walkthrough for confident client or classroom presentations.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">07</div>
+          <h3>Executive PDF Delivery</h3>
+          <p>Deliver clean A4 corporate layouts in dark green, white, and light grey—ready for immediate sign-off.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Case Studies -->
+    <section id="cases" class="section">
+      <div class="section-header">
+        <span class="section-tag">Selected Work</span>
+        <h2>Featured Case Studies</h2>
+        <p>Real-world style demonstrations covering SEO content writing, scoping verification, and formal proposal documentation.</p>
+      </div>
+      <div class="cases-grid">
+        <article class="case-card">
+          <div>
+            <div class="case-meta">
+              <span class="case-type">SEO Content &amp; Proposal</span>
+              <span class="case-est">8.5 Hours Est.</span>
+            </div>
+            <h3>Dhaka HomeTech — Energy-Efficient Refrigerator Guide</h3>
+            <p>End-to-end estimation report, formal client proposal letter, and a ~1,020-word SEO buyer’s guide engineered for readability and search visibility.</p>
+            <ul class="case-list">
+              <li>SEO Title, Meta Description &amp; H1–H2 Structure</li>
+              <li>Zero fabricated product specs or unverified claims</li>
+              <li>Proposal letter PDF with sign-off block &amp; BDT 5,100 estimate</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-meta">
+              <span class="case-type">Scoping &amp; Verification</span>
+              <span class="case-est">24.0 Hours Est.</span>
+            </div>
+            <h3>GreenGrow Nursery — Online Catalogue &amp; Scope Pack</h3>
+            <p>Comprehensive 7-step estimation report paired with a Post-Reply Scope &amp; Verification Pack built to eliminate ambiguity before development starts.</p>
+            <ul class="case-list">
+              <li>Anonymised brief &amp; 5 targeted clarifying questions</li>
+              <li>Confirmed vs. Unconfirmed requirement verification matrix</li>
+              <li>Scope confirmation email draft &amp; client sign-off checklist</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Presentation Deck -->
+    <section id="presentation" class="deck-wrapper">
+      <div class="deck-top">
+        <h2>Interactive Project Presentation</h2>
+        <div class="tools"><span class="slide-counter" id="slideCounter">Slide 1 of 4</span><button class="deck-btn" id="playBtn">Auto play</button><button class="deck-btn" id="fullBtn">Full screen</button></div>
+      </div>
+
+      <div class="progress"><i></i></div>
+      <div class="slide-viewport">
+        <div class="slide active">
+          <div class="slide-kicker">Slide 01 — The Challenge</div>
+          <h3>Why Unstructured Client Briefs Fail</h3>
+          <p>Incomplete briefs often lead to scope creep, missed deadlines, and guessed product specifications. My workflow stops assumptions early by separating <strong>confirmed facts</strong> from <strong>pending client inputs</strong> before writing or building begins.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-kicker">Slide 02 — The Approach</div>
+          <h3>Structured 7-Step Scoping &amp; SEO Execution</h3>
+          <p>For the Dhaka HomeTech 1,000-word SEO article, work is split into six auditable stages: Research (2.0h), SEO Outline (1.0h), AI-Assisted Drafting (1.5h), Editing &amp; Optimization (2.0h), QC (1.5h), and Final Delivery (0.5h)—totaling exactly <strong>8.5 hours</strong>.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-kicker">Slide 03 — Transparency &amp; Pricing</div>
+          <h3>Clear Math With Zero Hidden Costs</h3>
+          <p>Using an illustrative rate of <strong>BDT 600/hour</strong> (labeled clearly as an example rate, not a verified market rate), the total estimated investment is <strong>BDT 5,100</strong>. Revision policy, client inputs, and out-of-scope rules are documented upfront.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-kicker">Slide 04 — Ready to Collaborate</div>
+          <h3>Executive Deliverables Ready for Sign-Off</h3>
+          <p>Clients receive editable documents alongside polished A4 corporate PDF reports, proposal letters, and verification checklists—ensuring fast approvals and trustworthy, publication-ready output.</p>
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button class="deck-btn" id="prevBtn">← Previous</button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button class="deck-btn" id="nextBtn">Next →</button>
+      </div>
+    </section>
+
+    <!-- Sample Estimation Breakdown -->
+    <section id="estimation" class="section">
+      <div class="section-header">
+        <span class="section-tag">Sample Breakdown</span>
+        <h2>Dhaka HomeTech — Effort &amp; Cost Matrix</h2>
+        <p>Hour-by-hour breakdown demonstrating realistic planning and verified arithmetic for a 1,000-word SEO article.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Work Stage</th>
+              <th>Primary Activities</th>
+              <th>Share</th>
+              <th>Estimated Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Research &amp; Fact-Checking</td>
+              <td>Verify trustworthy energy &amp; buying principles</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 24%;"></div></div></td>
+              <td>2.0 hrs</td>
+            </tr>
+            <tr>
+              <td>Planning &amp; SEO Outline</td>
+              <td>Structure H1–H2 headings, SEO title &amp; meta description</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 12%;"></div></div></td>
+              <td>1.0 hr</td>
+            </tr>
+            <tr>
+              <td>AI-Assisted Drafting</td>
+              <td>Draft 1,000-word practical buyer’s guide</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 18%;"></div></div></td>
+              <td>1.5 hrs</td>
+            </tr>
+            <tr>
+              <td>Editing &amp; Optimization</td>
+              <td>Refine tone, readability &amp; on-page SEO flow</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 24%;"></div></div></td>
+              <td>2.0 hrs</td>
+            </tr>
+            <tr>
+              <td>Quality Control (QC)</td>
+              <td>Check grammar, logic &amp; no-fabrication compliance</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 18%;"></div></div></td>
+              <td>1.5 hrs</td>
+            </tr>
+            <tr>
+              <td>Final Delivery</td>
+              <td>Format editable document &amp; corporate A4 PDF</td>
+              <td><div class="bar-track"><div class="bar-fill" style="width: 6%;"></div></div></td>
+              <td>0.5 hrs</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">Total Estimated Effort (Illustrative Rate: BDT 600/hr)</td>
+              <td>100%</td>
+              <td>8.5 hrs (BDT 5,100)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>No-Fabrication Guarantee:</strong> All reports and articles rely strictly on verified information and client-provided specifications. Any missing detail is marked as <em>"NOT PROVIDED"</em> or <em>"not yet approved"</em> until confirmed.
+      </div>
+    </section>
+
+    <footer>
+      <p>GitHub Portfolio: <a href="https://github.com/quid12300-netizen" target="_blank" rel="noopener noreferrer">github.com/quid12300-netizen</a></p>
+      <p style="margin-top: 6px;">Crafted for professional client proposals, SEO content delivery &amp; structured project estimation.</p>
+    </footer>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slideCounter');
+    const dotsContainer = document.getElementById('deckDots');
+    let currentSlide = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+      counter.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+    document.getElementById('prevBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+  </script>
+<script>
+(()=>{const deck=document.getElementById('presentation'),view=deck.querySelector('.slide-viewport'),
+bar=deck.querySelector('.progress i'),play=document.getElementById('playBtn'),
+colors=['#4527c9','#a61e5c','#9a3412','#0f665f'];let timer;
+function paint(){const i=[...slides].findIndex(s=>s.classList.contains('active'));
+deck.style.setProperty('--s',colors[i%4]);view.dataset.n=i+1;bar.style.width=(i+1)/slides.length*100+'%';}
+new MutationObserver(paint).observe(counter,{childList:true});paint();
+play.onclick=()=>{if(timer){clearInterval(timer);timer=0;play.textContent='Auto play';}
+else{timer=setInterval(()=>goToSlide(currentSlide+1),6000);play.textContent='Pause';}};
+const full=document.getElementById('fullBtn');
+if(!deck.requestFullscreen)full.hidden=true;
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():deck.requestFullscreen();
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+let x=null;view.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+view.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)goToSlide(currentSlide+(d<0?1:-1));});
+})();
+</script>
+</body>
+</html>
